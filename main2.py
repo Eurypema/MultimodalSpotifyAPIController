@@ -13,7 +13,12 @@ from datetime import datetime
 
 # Spotipy setup
 ourscope = "user-read-currently-playing user-modify-playback-state user-read-playback-state playlist-read-private"
-mgr = spotipy.oauth2.SpotifyOAuth(client_id="c2ff0e35755e4337a7ac709d713d6a91", client_secret="a2520a28dfe34835b4396a5c87ce7a9c", redirect_uri="https://google.com/", scope=ourscope)
+mgr = spotipy.oauth2.SpotifyOAuth(
+    client_id=os.environ["SPOTIPY_CLIENT_ID"],
+    client_secret=os.environ["SPOTIPY_CLIENT_SECRET"],
+    redirect_uri=os.environ["SPOTIPY_REDIRECT_URI"],
+    scope=ourscope,
+)
 sp = spotipy.Spotify(auth_manager=mgr)
 
 # Define the VisionRecognitionModel architecture
